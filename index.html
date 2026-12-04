@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello Úklid - úklid v Praze</title>
+<meta name="description" content="Pravidelný i jednorázový úklid bytů, kanceláří, společných prostor domů a škol v Praze. Vlastní kvalitní chemie, platba fakturou.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 210'%3E%3Crect x='166' y='30' width='18' height='34' rx='3' fill='%2314213D'/%3E%3Cpolyline points='14,82 120,22 226,82' fill='none' stroke='%2314213D' stroke-width='18' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M44 96 H196 Q218 96 218 118 V158 Q218 178 196 178 H82 L52 200 L58 178 H44 Q22 178 22 158 V118 Q22 96 44 96 Z' fill='%232463EB'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213D;
+  --ink-soft:#4A5672;
+  --blue:#2463EB;
+  --blue-deep:#1A4CC0;
+  --sky:#E4EAF6;
+  --paper:#F0EEE9;
+  --card:#FAF9F6;
+  --line:#DCD9D1;
+  --wa:#1FA855;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"Figtree",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.mark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.mark .word span{background:var(--blue);color:#fff;padding:0 7px;border-radius:6px}
+.top-link{font-weight:600;font-size:15px;text-decoration:none;color:var(--blue-deep)}
+
+.hero{padding:36px 0 64px;display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.15fr .85fr;padding:56px 0 88px}}
+.housebubble{width:min(260px,62vw);height:auto;display:block;margin:0 0 18px -8px}
+.housebubble text{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-2px}
+.mark{display:inline-flex;align-items:center;gap:8px}
+.mark svg{width:34px;height:auto}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.025em;max-width:18ch}
+.lead{color:var(--ink-soft);font-size:19px;margin-top:16px;max-width:42ch}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;max-width:480px}
+@media(max-width:400px){.ctas{grid-template-columns:1fr}}
+.ctas .btn{justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px "Figtree",sans-serif;text-decoration:none;padding:14px 22px;border-radius:14px;border:2px solid var(--ink)}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn-wa svg{width:20px;height:20px;fill:#fff}
+.btn-ghost{background:transparent}
+.facts{background:var(--card);border-radius:24px;padding:26px 26px 22px}
+.facts li{list-style:none;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts li:last-child{border-bottom:0}
+.dot{flex:0 0 12px;height:12px;margin-top:8px;border-radius:50%;background:var(--blue)}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;line-height:1.15;margin-bottom:24px;max-width:22ch}
+.services{display:grid}
+@media(min-width:720px){.services{grid-template-columns:1fr 1fr;column-gap:48px}}
+.svc{padding:18px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-family:"Bricolage Grotesque",sans-serif;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.svc p{color:var(--ink-soft);margin-top:4px}
+.also{margin-top:22px;color:var(--ink-soft)}
+
+.steps{display:grid;gap:22px;counter-reset:s}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sky);color:var(--blue-deep);font:800 20px "Bricolage Grotesque",sans-serif;margin-bottom:12px}
+.step h3{font-size:19px;font-weight:600}
+.step p{color:var(--ink-soft);margin-top:4px}
+
+.price{background:var(--ink);color:#fff;border-radius:28px;padding:36px 28px;display:grid;gap:18px}
+@media(min-width:720px){.price{grid-template-columns:1.3fr 1fr;align-items:center;padding:44px}}
+.price h2{color:#fff;margin-bottom:10px}
+.price p{color:#C6D0E6}
+.price .btn{border-color:var(--blue);background:var(--blue);color:#fff;justify-self:start}
+
+.need{display:grid;gap:14px}
+@media(min-width:720px){.need{grid-template-columns:1fr 1fr;gap:40px}}
+.need ul{margin-left:20px;color:var(--ink-soft)}
+.need li{margin:4px 0}
+.need h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.need p{color:var(--ink-soft)}
+
+.contact p{color:var(--ink-soft);max-width:46ch}
+.contact .ctas{margin-top:20px}
+
+.form{display:grid;gap:14px;max-width:560px;margin-top:28px;background:var(--card);border-radius:24px;padding:24px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form input,.form select,.form textarea{font:400 16px "Figtree",sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--blue)}
+.form textarea{min-height:110px;resize:vertical}
+.form .row{display:grid;gap:14px}
+@media(min-width:560px){.form .row{grid-template-columns:1fr 1fr}}
+.form button{font:600 17px "Figtree",sans-serif;background:var(--blue);color:#fff;border:0;border-radius:14px;padding:15px 22px;cursor:pointer}
+.form .note{font-size:13px;color:var(--ink-soft)}
+.or{margin-top:28px;color:var(--ink-soft)}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#"><svg viewBox="0 0 240 210" aria-hidden="true"><rect x="166" y="30" width="18" height="34" rx="3" fill="#14213D"/><polyline points="14,82 120,22 226,82" fill="none" stroke="#14213D" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 96 H196 Q218 96 218 118 V158 Q218 178 196 178 H82 L52 200 L58 178 H44 Q22 178 22 158 V118 Q22 96 44 96 Z" fill="#2463EB"/></svg><span class="word">hello <span>úklid</span></span></a>
+    <a class="top-link" href="#kontakt">Kontakt</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <svg class="housebubble" viewBox="0 0 240 210" role="img" aria-label="hello.">
+          <rect x="166" y="30" width="18" height="34" rx="3" fill="#14213D"/>
+          <polyline points="14,82 120,22 226,82" fill="none" stroke="#14213D" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 96 H196 Q218 96 218 118 V158 Q218 178 196 178 H82 L52 200 L58 178 H44 Q22 178 22 158 V118 Q22 96 44 96 Z" fill="#2463EB"/>
+          <text x="120" y="152" text-anchor="middle" font-size="50" fill="#fff">hello.</text>
+        </svg>
+        <h1>Vše uklidíme.</h1>
+        <p class="lead">Byty, kanceláře, společné prostory domů i školy v Praze. Pravidelně nebo jednorázově. Vlastní kvalitní chemie a jasné účtování podle odpracovaných hodin.</p>
+        <div class="ctas">
+          <!-- TODO: doplnit pracovní číslo místo 420000000000 -->
+          <a class="btn btn-wa" href="https://wa.me/420000000000" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+            <span>Napsat na WhatsApp</span>
+          </a>
+          <!-- TODO: doplnit e-mail -->
+          <a class="btn btn-ghost" href="mailto:EMAIL_DOPLNIT">Poslat e-mail</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><span class="dot"></span><span>Při pravidelném úklidu k vám chodí stále stejná uklízečka, při nemoci zajistíme náhradu</span></li>
+        <li><span class="dot"></span><span>Kvalitní čisticí prostředky přivezeme s sebou</span></li>
+        <li><span class="dot"></span><span>Platíte jen skutečně odpracované hodiny, bez příplatků za dopravu</span></li>
+        <li><span class="dot"></span><span>Platba fakturou na účet, žádná hotovost</span></li>
+      </ul>
+    </div>
+
+    <section id="kde">
+      <h2>Kde uklízíme</h2>
+      <div class="services">
+        <div class="svc"><h3>Byty a domy</h3><p>Domácnosti všech velikostí, pravidelně i jednorázově.</p></div>
+        <div class="svc"><h3>Kanceláře</h3><p>Pracovní prostory, kuchyňky a sociální zařízení, i mimo pracovní dobu.</p></div>
+        <div class="svc"><h3>Společné prostory domů</h3><p>Vchody, schodiště, chodby a výtahy pro SVJ a správce domů.</p></div>
+        <div class="svc"><h3>Školy a školky</h3><p>Třídy, chodby, šatny a toalety podle rozvrhu provozu.</p></div>
+      </div>
+    </section>
+
+    <section id="sluzby">
+      <h2>Co všechno uděláme</h2>
+      <div class="services">
+        <div class="svc"><h3>Pravidelný úklid</h3><p>Jednou týdně nebo jednou za 14 dní, vždy stejná uklízečka, která zná váš byt.</p></div>
+        <div class="svc"><h3>Jednorázový úklid</h3><p>Když potřebujete uklidit jen jednou: před návštěvou, po oslavě nebo po dovolené.</p></div>
+        <div class="svc"><h3>Generální úklid</h3><p>Důkladný úklid celého bytu včetně míst, na která se běžně nedostane.</p></div>
+        <div class="svc"><h3>Úklid při stěhování</h3><p>Před nastěhováním nebo po vystěhování, aby byt byl připravený k předání.</p></div>
+        <div class="svc"><h3>Mytí oken</h3><p>Okna, rámy a parapety. Cenu počítáme podle plochy oken.</p></div>
+        <div class="svc"><h3>Úklid skříní</h3><p>Vyklidíme, vytřeme a znovu uložíme obsah skříní a kuchyňských linek.</p></div>
+        <div class="svc"><h3>Výměna ložního prádla</h3><p>Převlékneme postele a použité povlečení připravíme k praní.</p></div>
+        <div class="svc"><h3>Žehlení</h3><p>Košile a prádlo vyžehlíme při úklidu, vaší žehličkou a na vašem prkně.</p></div>
+      </div>
+    </section>
+
+    <section id="jak">
+      <h2>Jak to funguje</h2>
+      <div class="steps">
+        <div class="step"><h3>Napíšete nám</h3><p>Pošlete adresu, o jaký prostor jde a jestli chcete úklid jednou, nebo pravidelně.</p></div>
+        <div class="step"><h3>Domluvíme první úklid</h3><p>Najdeme termín, který vám vyhovuje. Při prvním úklidu poznáme váš prostor.</p></div>
+        <div class="step"><h3>Uklidíme</h3><p>Uklízečka přijde v domluvený čas. Fakturu posíláme e-mailem.</p></div>
+      </div>
+    </section>
+
+    <section id="cena">
+      <div class="price">
+        <div>
+          <h2>Cena podle odpracovaných hodin</h2>
+          <p>Každý prostor je jiný, proto neodhadujeme cenu jen z popisu. Účtujeme hodinovou sazbu za skutečně odpracovaný čas, minimálně 2 hodiny. Po prvním úklidu budete vědět, kolik času váš prostor potřebuje.</p>
+        </div>
+        <a class="btn" href="https://wa.me/420000000000" target="_blank" rel="noopener">Zeptat se na sazbu</a>
+      </div>
+    </section>
+
+    <section id="info">
+      <h2>Dobré vědět</h2>
+      <div class="need">
+        <div>
+          <h3>U bytů potřebujeme od vás</h3>
+          <ul>
+            <li>vysavač (aku vysavač plně nabitý)</li>
+            <li>mop s kbelíkem, smeták a lopatku</li>
+            <li>přístup do bytu: osobně, klíč nebo kód</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Zrušení termínu</h3>
+          <p>Prosíme o zrušení nejpozději 24 hodin předem, abychom mohli uklízečce nabídnout jinou práci.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <h2>Napište nám</h2>
+      <p>Vyplňte formulář a ozveme se vám, nebo nám rovnou napište.</p>
+      <!-- TODO: doplnit adresu formulářové služby (např. Web3Forms) místo FORM_ENDPOINT_DOPLNIT -->
+      <form class="form" action="FORM_ENDPOINT_DOPLNIT" method="POST">
+        <div class="row">
+          <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+          <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+        <div class="row">
+          <label>Co uklidit
+            <select name="prostor">
+              <option>Byt nebo dům</option>
+              <option>Kancelář</option>
+              <option>Společné prostory domu</option>
+              <option>Škola nebo školka</option>
+              <option>Jiné</option>
+            </select>
+          </label>
+          <label>Jak často
+            <select name="frekvence">
+              <option>Jednorázově</option>
+              <option>Jednou týdně</option>
+              <option>Jednou za 14 dní</option>
+              <option>Jinak</option>
+            </select>
+          </label>
+        </div>
+        <label>Adresa nebo část Prahy<input name="adresa"></label>
+        <label>Zpráva<textarea name="zprava" placeholder="Velikost prostoru, co je potřeba udělat, kdy se vám to hodí"></textarea></label>
+        <button type="submit">Odeslat poptávku</button>
+        <p class="note">Údaje použijeme jen k tomu, abychom vám odpověděli na poptávku.</p>
+      </form>
+      <p class="or">Nebo nám napište přímo:</p>
+      <div class="ctas" style="margin-top:12px">
+        <a class="btn btn-wa" href="https://wa.me/420000000000" target="_blank" rel="noopener">Napsat na WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:EMAIL_DOPLNIT">Poslat e-mail</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Hello Úklid</span>
+    <a href="udaje.html">Údaje o podnikateli</a>
+  </footer>
+</div>
+</body>
+</html>
