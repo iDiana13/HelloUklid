@@ -201,11 +201,12 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
     <section class="contact" id="kontakt">
       <h2>Napište nám</h2>
       <p>Vyplňte formulář a ozveme se vám, nebo nám rovnou napište.</p>
-      <form class="form" action="https://formsubmit.co/hello@hellouklid.cz" method="POST">
-        <input type="hidden" name="_subject" value="Nová poptávka z hellouklid.cz">
-        <input type="hidden" name="_next" value="https://hellouklid.cz/?odeslano=1#kontakt">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <form class="form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="00242bcd-5722-4b7f-91b6-30eae380b575">
+        <input type="hidden" name="subject" value="Nová poptávka z hellouklid.cz">
+        <input type="hidden" name="from_name" value="Web Hello Úklid">
+        <input type="hidden" name="redirect" value="https://hellouklid.cz/?odeslano=1#kontakt">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <div class="row">
           <label>Jméno<input name="jmeno" autocomplete="name" required></label>
           <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
