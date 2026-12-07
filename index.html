@@ -203,8 +203,11 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
     <section class="contact" id="kontakt">
       <h2>Napište nám</h2>
       <p>Vyplňte formulář a ozveme se vám, nebo nám rovnou napište.</p>
-      <!-- TODO: doplnit adresu formulářové služby (např. Web3Forms) místo FORM_ENDPOINT_DOPLNIT -->
-      <form class="form" action="FORM_ENDPOINT_DOPLNIT" method="POST">
+      <form class="form" action="https://formsubmit.co/hello@hellouklid.cz" method="POST">
+        <input type="hidden" name="_subject" value="Nová poptávka z hellouklid.cz">
+        <input type="hidden" name="_next" value="https://hellouklid.cz/?odeslano=1#kontakt">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <div class="row">
           <label>Jméno<input name="jmeno" autocomplete="name" required></label>
           <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
@@ -253,6 +256,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 (function(){
   var t=document.getElementById('toast'),timer;
   function show(msg){t.textContent=msg;t.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){t.classList.remove('show')},4000);}
+  if(/[?&]odeslano=1/.test(location.search)){show('Děkujeme, poptávku jsme přijali. Brzy se vám ozveme.');history.replaceState(null,'',location.pathname+'#kontakt');}
   document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
     a.addEventListener('click',function(){
       var addr=a.getAttribute('href').slice(7);
